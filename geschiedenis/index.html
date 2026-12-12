@@ -40,11 +40,12 @@
             }
 
             .staticrypt-form input[type="password"],
+            .staticrypt-form input[type="email"],
             input[type="text"] {
                 background: inherit;
                 border: 0;
                 box-sizing: border-box; /* This ensures padding is included in the total width */
-                font-size: 14px;
+                font-size: 16px; /* 16px: geen automatisch inzoomen op iPhone/iPad */
                 outline: 0;
                 padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
                 width: 100%;
@@ -168,6 +169,7 @@
 
             @media screen and (-webkit-min-device-pixel-ratio: 0) {
                 .staticrypt-form input[type="password"],
+                .staticrypt-form input[type="email"],
                 input[type="text"] {
                     font-size: 16px;
                 }
@@ -185,19 +187,30 @@
                 <div class="staticrypt-form">
                     <div class="staticrypt-instructions">
                         <p class="staticrypt-title">Studiesite</p>
-                        <p>Deze site is besloten. Vul de toegangscode in.</p>
+                        <p>Deze site is besloten. Log in met je e-mailadres en de toegangscode.</p>
                     </div>
 
                     <hr class="staticrypt-hr" />
 
                     <form id="staticrypt-form" action="#" method="post">
+                        <input
+                            id="staticrypt-email"
+                            type="email"
+                            name="email"
+                            placeholder="E-mailadres"
+                            autocomplete="email"
+                            autocapitalize="off"
+                            spellcheck="false"
+                            required
+                            style="margin-bottom: 15px; background: #f2f2f2; padding: 15px; font-size: 16px"
+                        />
                         <div class="staticrypt-password-container">
                             <input
                                 id="staticrypt-password"
                                 type="password"
                                 name="password"
                                 placeholder="Toegangscode"
-                                autofocus
+                                required
                             />
 
                             <img
@@ -817,11 +830,11 @@ exports.init = init;
 
   return exports;
 })());
-            const templateError = "Verkeerde code.",
+            const templateError = "Dit e-mailadres en deze code geven geen toegang.",
                 templateToggleAltShow = "Code tonen",
                 templateToggleAltHide = "Code verbergen",
                 isRememberEnabled = true,
-                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"b4bf071e228a3bdef958b4e7816bdb4ab628bbe9a67f10ca76c7a6c3c562da1aa06cf6e0fa2fdc5aa6a3e572c4caccc26b7f5fe9d40b776e6af2faa532f1bcbfec5289629e00add328c1637903c434129bb6dbd998c40122a3b0dd321f3b18df0e095472222314523d8e7c0559628025504ecee17af1be74b91ca40ca2355afcae89afd1dbcf090005fe70a7e420f5a64b96caf2187d2212dadf46c9cdf2741dfefebdded69c6445a112f69df7ae8573df7727f4b4e47de5fdf19af42ef20e862a1e05ffca323cafebdbcfcfab94e6dd82b793f0cb922aeb672fc819bc9941244d21f027c1855e20102e866917322b0c9018c3ab05e44716be9be26e1c936b5fee3cbafde56c1c8127f34cae9d3b68fda313ff92d6d33f18d137d7b501441cc54ecfbcf5dc37ff16082cbd8d57cc448ff298e3d25c4c2954b55ad7c518bd3504c6b10c1417d20139ca1f0076677e44a46f6fefbe3b0db54d7876789b74758c9660046c837e4cc38b68f26b5311be69cd74b6a35afac109aaa743e8a775cffa3e5adc17fc9a7311a06a795e1031c6d3876499111bc5e3c7032804537703a7a075964cd85319eedb42edfbc1903a6f67e1b1b00e369203d88c94deecea1c5a9b59b3dc97db26177886352dacf7a572c06601e47e30a0e69a976a3b156a770d556fee1686ff24a65bb3a3551668d40a9d0a0fc3bbe8117d2f5c026a360c8e3a8d7f7d4b874f3f34b6eba731410b3501faa60d3b66f8001cb0c0cfc16e05389a3c3786f51a3c926d3dcf5d3b4010a53bfa0d4e024e6cfe898644bd387ea60d271e0afe4c245ab71bcbf89c6b45978aaf5a5d126537b2801d4fd4b0ed63461ca1e67b13232ba0e9d4b065b51fdb7f16e2d95858e84f02b794cb3aa710bd421b0d2297a688b01e52e01119663640c90efbd297428c4a07edbe0b4e7155e90a7da618c68a12799666a00bc6cddc331191c6c80277e83209a2bccae681744a35e19e85c4fc2c9aa2c0bfde9468c8bf13dada1f806059bed8f5c129699135442c67916d6d192678b186a972aff33b90fd123c8f6675bd86c0d4d3e39e2a30d9f769aeaadf0bba7a957186c30d2e7df1557a425b0ad6808ef6a0ceebb318c148669c7f0293a4355e4abbc020233492a86e67581574838a9b33dd58b817b6737a7502137e36943af4aa9f021f528907eda6e9f4a3325aa35d22e1daeb6f95d9d9537f64bf6a5ccb42beee91b88748123b52b2baf226eb744a13866ab98175bf11a32fc1d1848cbcbce08647f030cef0b07449e8f14d2628535174294d60da3b321d9d24d6790cab2abcff56206e36603b32a8a3d4392841c38e493e11881d1b3d9f1921286edf6fde8650076560ed9882c11a77931d8c9e142f79b3e2058b6e05897ae28c74af899b29307db1458c621e685830465c6525b4daa15577713e7ba39ac891e544029e60f12fbcb3d06baa27fb44f41581b132e68869eba37858de3431f423320d16349865dc90e24272a2a6492e5e0e171dd7f4b0a6cbb515f754f74a8a0cdd0ae586c8a8eff03f445c86556e33454ece","isRememberEnabled":true,"rememberDurationInDays":60,"staticryptSaltUniqueVariableName":"abd8e971e2e91045794362991e8e2a77"};
+                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"4313ad06ae1ae544ef09a5663f9f046feb3e675acc22920b7dda7fe6bdb464443ea35384abbda943df0facf854933ffdbf65903dc04e6c5d7e35132c27d1f21e56a808d8d37f433f47b6199fd89d14b78f2696563d0f3ed2a62f0105a826ff4ab459e9a0b31d233bdf6ad2c32756217f2a38233604827db4d7619cda06896284df7a3b123da2f192eb54dde0b0a13182c308d4dd9bf8ac9cd8ea5127b8646c5c66f278d283c86c4b257c56243de7b863bd61918cf0fdec05f89fea132526dd8e5d01ffd1ed2f9463cc2264716edec796eba8fd94a8ded99486797839ebc9a512f92616e169bdaec7eacaa6d6d06e54acd980894f7008630d43adc4a5003961facb8b883e497df7f963dfaeefef79a94468dddbeeea0ee5c6a48b62c21ba76c146ff94325702ee56e958daaf2ffe47abc12d810641a6273006eb6ac427941501f7f57c3a58900d4a4e4233d9e7800c1b3a3728db66610a0a17940f637fb27d125b89ff53fcee3e32b4941b91d5df4767b5e42574fe0da0f16b08b7def4b1f17f3cc577f3f609a0fca91517ce7e4e97f7c664696b1ea002ecee794c2bf236c5aca7d515c3e97ded861a490b373cc71234f6fd57708a59ce118278ce2856f35f5a13412d698af7d013082cf930b853656e29a343139136ed3c7ca37287e184b09eeb9c0efa74b2e2f52962a722c57fe783c55c947042b330eef22b66c65884483d245e93cd7924ac13df0a55f2ff81606d3cad481753c62cebdacae3c2162cf4b306acaa5eeacfbb66ae702eaaf905e85f596d21e84ebe4e360b1058d639bb81755454c39ce3e31f9c61db6c7ae286dffe15da085b2039377de0be14177a6643c69d3b02c9201c3157457222c2e4c8a3a973e73c5ed951152d60899bc8c95220a2344cce0ffc409a300f4c943e04cac13c3ba28e012528be7e8cd1be0a696eaacfad3e070e4e36e20ea6371ead7f46dfb7badeb5965ea6fd8ccf188d3772ffa607c578ae10aafba295b047160b13168b2fb9f3348d094cba2dd83a5b1695e96176a4665d302ef2ade16de3a1fb1365150c1df85a4ea18ab6625da82396464c9151d413a1d011dbc0bb8593d2f9c8cfb7224a907b2280d8f65f70fb21cea841655a3a252d0f88d40d92b8605867aab3e9740c9e81d0d577e8ef3e1a54be31bb7f1a5565e534cde8c2d0ee0312c1e4bfaceb86f2ee976fd65ef67db26451831ed27513fb883bae084347f9663362ab6637456ddc7b7547d170ba7c379182303f69797efc83d1ad3eb844a6767880a467058ea3c12810b9a53381b61d560f3f27b6295a6ef762300f906981514c69fb0262fbf44d4d0efe2f4ba44e70f0c3bc8d9e742f0f1a4f7903ef1758da1630c8e17289f02c0a1e2986350cc6fa80cc8e2a913ae46aa7d3a6f010d468eadbb25ebec870b3604b02890331ccec2c4fbd510a80e8f95290f1bdd2e4edc550349e5c9388822e46b50a719e765c0c9ef8de5fcddc57c3d25651fbbb981d5516b840b03a0542bd30b17556902f0a86de5c5ee9e6a2ea43b0ec447efce0820370724bd4cdd6a40","isRememberEnabled":true,"rememberDurationInDays":60,"staticryptSaltUniqueVariableName":"abd8e971e2e91045794362991e8e2a77"};
 
             // you can edit these values to customize some of the behavior of StatiCrypt
             const templateConfig = {
@@ -844,7 +857,7 @@ exports.init = init;
                     // hide loading screen
                     document.getElementById("staticrypt_loading").classList.add("hidden");
                     document.getElementById("staticrypt_content").classList.remove("hidden");
-                    document.getElementById("staticrypt-password").focus();
+                    document.getElementById("staticrypt-email").focus();
 
                     // show the remember me checkbox
                     if (isRememberEnabled) {
@@ -875,14 +888,44 @@ exports.init = init;
                 }
             });
 
+            // Toegang per e-mailadres + code. Elke regel bevat de sleutel van de site, versleuteld met
+            // een sleutel die afgeleid is van (e-mailadres, code). De e-mailadressen zelf staan hier niet.
+            const TOEGANG = {"zout":"37bc44b3ba7e84628547db2f8db1164a","iteraties":200000,"regels":[{"iv":"yZQHOXN+FmdZaTeH","ct":"hxiphaOGNolEBhTf4GwE6C8iRuNykFyFQ62ni9xM6PVn9BRrvyVpZc/0W4rks6V0zd93sgGgi60Uf7V2tR+2Lesh0U+PtbF6/jDsbs1AM+0="},{"iv":"5Ht8lJyzaBiublKI","ct":"Miee5YzUv7JK0wzejN/ouCuZ4u5zKbdlgVyj/iqwCdzmqzvxHGEoKdOhP66M6ZoczAgCc5WMKyJkX7idVkq+B1KA9o0zga8KX1vdDvX622M="},{"iv":"Xl+5LEhuQsfjtrN8","ct":"BGfFKAM5tkPIWz6aK9avioVK8k4voGxdMtHnlLcyQ1HlCiN02r5WXL/zbbAxJIN0tCB9HEDfplpa3MH4lQEWPgXcaowx/Ye2OqntTI0ie54="},{"iv":"skNVRpQrkL4ZNftq","ct":"PMjsiif4TfCb/v6tYbuS9fZqwcRck9+DHbJ3965nAhfOBM9OJoCrl/8knO8zw6au3yX8aPtUQ6ZdNlFV6n3IqKBqvzdB7jPaIBz7uv2a610="},{"iv":"1FmB10XzWjxJHeLT","ct":"OYppaCVbbub4U+erL8WU9cJrNMMXAe32td5w3XWIW3u9Pd7fX2bDbqq9fjx6s7xiagJkSmImUD2h8e1DDW6vkqhfPWJBfr0trhYRZtsq5+E="},{"iv":"I2ZUsu6hSOVY0mNT","ct":"Xc/xJP4ptA18OhHdTo1hPOVZ959ho4b9tqzJ66jiLtSem3jeZ0r7dh1bIPq6Zzly82NN7F8ez5kMVhlF5rY0lVP+EjoY6Y3XOVz8liPFsGY="},{"iv":"OfegNtgtzdrCLj5E","ct":"ogYvrVV3P1htrXCA6hnBhRYmrksbNoF9UR0ml2M8qcQf3SBjVMbDpP00uAr41tz38/lW+uGBl94Yvobyq6ASKC6ZnAd6CnUmg8KMMoWeDw0="},{"iv":"Fqfa8htFgrrob3rs","ct":"v6EbELgp453i59UhIh8dD+ApM4ZW8sc0r/hBFwh3f+Bxr+CStWYXShw479y3pkTGchelAm8aLDvxNKMqlHkeu3e00I0zDk9mZD3S+E2U+K4="},{"iv":"mlPrYig6XXoVKlkf","ct":"YislKgR/TezlcusaRcgZfJeY77tjvVyNpiTN8iQStFAwtFxBBsJzzDHhIKVZEFNH7/jPB953Se5fCP7s9vR5dBcCDE/6fbjf/NVretghYpo="},{"iv":"T/cfYso5xBY5tXFR","ct":"ABZiymQ1D11b3P4NqoFQaK2dzlSaK7Nsij6jrwb/dB5x3rkNbmlMswqL2CQPoHpzgKCzVrLIUKSrR8gIwveSwQYqbNmkbqdepqkt0snUcco="},{"iv":"JkjsBzKl0CkrrliK","ct":"V/WgL+jDdqN0sKk/GYZ5taraDdge9ETIWBJ2Q68b8An9JGGDtUNFKR8YfxJGEy6AphgjLwD/yoakmg3+ZBJfGBT2qc4AJhUDmcNWb6XIyfM="},{"iv":"fHOXnYBoMX/1Tfdz","ct":"S1G0TzdCwGmYlIEP5CkbjZUjIWsyaA05P6BiNW5Vu653ihhF3yLmE+xcFIvy5EONa05nRZ5K0KYZccNkshlEqBZ6lmy2D3EUeV+oGXTsb5M="},{"iv":"X4rAaGGAbj8/Eb1V","ct":"upEbHcYohKWuTRO761n1UGLNwRS4agtdCJ4s/r4hzoXFixPGHa1tWcH6MOrrZM+7omwEUwdmE1xtQIg6RxoIvn5HzhleSzcbplR7vC9/EUE="},{"iv":"47KEiNcQ5e763hrQ","ct":"d03sY8nSo2upI0vl4TuOdVUcMzXIHN1m/pNrvan4b7oho0x+E6Mf+deB08dzrLxxuOIZXkZLmb0lAPFQFOxMeCzb5QHKlNvr2UDehwYzo00="},{"iv":"trl8RCzI2dt+vwMM","ct":"qkAYpHkuF9bKXtzEItOPpvtCnnFM+aiVkRgvFnkNpQv46GKRNZnDi8XxDoIJnTULiehD5Kyg6ZXkq/MOdPTEKn3wIvUR7DMcbluYmaHu0G8="},{"iv":"POZZYiO+bhxSl1OL","ct":"uPB32796IkG72Uh2Qn3rLTkSmi+UBkgOp0U+cweVCyAzigUXX+0TKtH0Df5ZfxPEZcWCmnWXz6m+A14JLcJ6HNMTzJmtkhIVIDhxbwL+VKE="},{"iv":"uKMVIgNtZMainO4f","ct":"Hd2/iEY/9UXTPPATD6EO13CfgfJHHH3jFVCCbZmC7akITFYeN8T6JaRWpVN0t/zqOE0NOZkjTk7oD4y2wQhE3HzPzpeX8DANin/D30XPwpk="},{"iv":"s6+4ymrK5o6qArkd","ct":"xxS6XTNSqOnnW60OJxl1IbAKH3I0I6iAzuKRwaEhrS+C1ge+3c9Eh71Ku/8iToRS/20W0ML4q73gJl0boWAcd3CsxJLLkGcsW1b4O5i9nZQ="},{"iv":"5k5og4GJx5ICZDDT","ct":"MbLvKo1giXjqsM1ifMpzJE6nbJorX7Wxa+wqRLXAsWB0nrk8n8FZQcVXNxqJhdwI3aZSVn6V7rqYoW0lHCJAwsULNuDa0YRB+sgHo00t4jA="},{"iv":"JfopWHLQvP/eOmhL","ct":"TMafIl5x2q3U+eUudLL6Cv481IXJ8kDiI46Bc/CdHHMK8ISlu59p+VMitLGTgA8L0epB04+9vp6PRO0BwAG/UUXWNioAmkHaA9GRpbRmX0w="},{"iv":"qspjN4iGq45bPZFu","ct":"duzrKLMb3CQ9Fnukgs/VOaDOnlI+mtljweJRLeU87v68wmbYA2i+8hYsF31/Mx3VQl2PBGETwwHFDfqUxArfDwpKlxUtF/lTk+fsknW7ax8="},{"iv":"JmED0ft+29ydq0Vi","ct":"RFo6lJgcDG/APU1XXkIwk5J4XrlVrvQPOfNVLW25JtL9PO2lI6SQtSu1EPDOiggyx2pEN5aF4f3jeiGYHxiFpxE7LKmmLBUi7dObPjvWDk0="},{"iv":"mVpLESuAmD2Z1+jc","ct":"h2pDfd394WSTOjayxocdjwVxCNFk/EWyA9V0ymD1/8qQ+WAm42FhxhwXiB17qVW21Ne7v53LYIeTGPmAePKysMMMw4l/TZ2jkK+MI3fcFt8="},{"iv":"KYQbdzDLHyIDmS5l","ct":"H+0nvpf7LtQdG0MEeR76JPyyFaA9oKexwwLq4ShfChX0pgA73t4lLShtFe3nIEkcF13rXqdkZ4QCnf8Gy3oRirxZNlaO75dSN4dYzdhyEvY="}]};
+            const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+            async function zoekSleutel(email, code) {
+                if (!email || !code || !window.crypto || !crypto.subtle) return null;
+                const enc = new TextEncoder();
+                const basis = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+                const sleutel = await crypto.subtle.deriveKey(
+                    { name: "PBKDF2", hash: "SHA-256", salt: enc.encode(TOEGANG.zout + "|" + email), iterations: TOEGANG.iteraties },
+                    basis,
+                    { name: "AES-GCM", length: 256 },
+                    false,
+                    ["decrypt"],
+                );
+                for (const r of TOEGANG.regels) {
+                    try {
+                        const klaar = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(r.iv) }, sleutel, b64(r.ct));
+                        return new TextDecoder().decode(klaar);
+                    } catch (e) {
+                        // niet deze regel
+                    }
+                }
+                return null;
+            }
+
             // handle password form submission
             document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
                 e.preventDefault();
 
-                const password = document.getElementById("staticrypt-password").value,
+                const email = document.getElementById("staticrypt-email").value.trim().toLowerCase(),
+                    code = document.getElementById("staticrypt-password").value.trim(),
                     isRememberChecked = document.getElementById("staticrypt-remember").checked;
 
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+                const sleutel = await zoekSleutel(email, code);
+                const { isSuccessful } = sleutel
+                    ? await staticrypt.handleDecryptionOfPage(sleutel, isRememberChecked)
+                    : { isSuccessful: false };
 
                 if (!isSuccessful) {
                     alert(templateError);
