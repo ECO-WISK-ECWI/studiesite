@@ -70,6 +70,8 @@ a { color: inherit; }
 .hint { color: var(--zacht); margin: 0 0 1rem; }
 .thema { background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; }
 .thema h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--accent); }
+.deel + .deel { margin-top: 1rem; }
+.deel h3 { margin: 0 0 .25rem; font-size: 1rem; color: var(--zacht); }
 .lijst { list-style: none; margin: 0; padding: 0; }
 .lijst li + li { border-top: 1px solid var(--rand); }
 .lijst a { display: flex; flex-direction: column; padding: .65rem 0; text-decoration: none; }
@@ -95,6 +97,7 @@ a { color: inherit; }
 .tekst h3 { font-size: 1.12rem; margin-top: 1.5rem; }
 .tekst table { border-collapse: collapse; width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
 .tekst th, .tekst td { border: 1px solid var(--rand); padding: .45rem .65rem; text-align: left; }
+.tekst td .katex, .tekst th .katex { font-size: 1.05em; }
 .tekst th { background: var(--achtergrond); }
 .tekst blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--accent); background: var(--achtergrond); }
 .tekst code { background: var(--achtergrond); padding: .1rem .3rem; border-radius: 4px; }
@@ -113,3 +116,11 @@ a { color: inherit; }
   .tekst table, .tekst .katex-display { break-inside: avoid; }
   a { text-decoration: none; }
 }
+
+/* Grafieken */
+.grafieken { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem; }
+.grafiek { margin: 0; flex: 0 1 240px; text-align: center; }
+.grafiek svg { width: 100%; height: auto; background: var(--achtergrond); border-radius: 10px; }
+.grafiek .as { font: italic 13px "Times New Roman", serif; fill: #475569; }
+.grafiek figcaption { font-size: .9rem; color: var(--zacht); margin-top: .3rem; }
+@media print { .grafiek { break-inside: avoid; } .grafiek svg { background: none; } }
