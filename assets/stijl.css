@@ -5,6 +5,9 @@
   --zacht: #64748b;
   --rand: #e2e8f0;
   --accent: #334155;
+  --menging: #ffffff;
+  --as: #475569;
+  --markering: #fde68a;
   --radius: 14px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--tekst);
@@ -14,23 +17,30 @@
 }
 
 * { box-sizing: border-box; }
+body, .zoekresultaten li, .weetje { --accent-tekst: var(--accent); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 main { width: 100%; max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; flex: 1; }
 a { color: inherit; }
 
 /* Kop en voet */
 .kop {
-  display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap;
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
   padding: .9rem 1.25rem; background: var(--kaart); border-bottom: 1px solid var(--rand);
   border-top: 4px solid var(--accent);
 }
 .merk { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
 .richting { color: var(--zacht); font-size: .95rem; }
+.thema-knop {
+  margin-left: auto;
+  font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; padding: .45rem .6rem; border-radius: 999px;
+  border: 1px solid var(--rand); background: var(--achtergrond); color: var(--tekst);
+}
+.thema-knop:hover { border-color: var(--accent); }
 .voet { padding: 1.25rem; color: var(--zacht); font-size: .85rem; text-align: center; border-top: 1px solid var(--rand); }
 .voet a { white-space: nowrap; }
 
 /* Zoeken */
-.zoek-kop { margin-left: auto; }
+.zoek-kop { margin: 0; }
 .zoek-kop input, .zoek-groot input {
   font: inherit; font-size: 16px; padding: .45rem .8rem; border: 1px solid var(--rand); border-radius: 999px;
   background: var(--achtergrond); color: var(--tekst); width: 13rem; max-width: 100%;
@@ -44,17 +54,36 @@ a { color: inherit; }
   background: var(--kaart); border: 1px solid var(--rand); border-left: 5px solid var(--accent); border-radius: var(--radius);
 }
 .zoekresultaten a:hover .zr-titel { text-decoration: underline; }
-.zr-pad { font-size: .82rem; color: var(--accent); font-weight: 600; }
+.zr-pad { font-size: .82rem; color: var(--accent-tekst); font-weight: 600; }
 .zr-titel { font-weight: 650; }
 .zr-kop { font-weight: 500; color: var(--zacht); }
 .zr-tekst { font-size: .92rem; color: var(--zacht); }
-.zoekresultaten mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 .1em; }
+.zoekresultaten mark { background: var(--markering); color: inherit; border-radius: 3px; padding: 0 .1em; }
 @media (max-width: 560px) { .zoek-kop { width: 100%; margin-left: 0; } .zoek-kop input { width: 100%; } }
-@media print { .zoek-kop { display: none; } }
+@media print { .zoek-kop, .thema-knop { display: none; } }
 
 /* Intro */
 .intro h1 { margin: .25rem 0 .25rem; font-size: 1.8rem; }
 .intro p { margin: 0 0 1.5rem; color: var(--zacht); }
+
+/* Weetje: eerst alleen een klein knopje, pas na een klik verschijnt het weetje */
+.weetje { margin: -0.75rem 0 1.25rem; }
+.weetje-open {
+  font: inherit; font-size: .85rem; cursor: pointer; padding: .3rem .75rem; border-radius: 999px;
+  border: 1px dashed var(--rand); background: transparent; color: var(--zacht);
+}
+.weetje-open:hover { color: var(--tekst); border-style: solid; }
+.weetje.open {
+  max-width: 40rem; padding: .7rem .9rem; border-radius: 12px; font-size: .92rem;
+  background: color-mix(in srgb, var(--accent) 8%, var(--kaart)); border: 1px solid var(--rand); border-left: 4px solid var(--accent);
+}
+.weetje-vak { font-size: .72rem; font-weight: 600; padding: .05rem .5rem; border-radius: 999px; color: var(--accent-tekst); background: color-mix(in srgb, var(--accent) 14%, var(--menging)); }
+.weetje p { margin: .35rem 0 .5rem; }
+.weetje-knoppen { display: flex; gap: .4rem; }
+.weetje-knop { font: inherit; font-size: .8rem; cursor: pointer; padding: .2rem .65rem; border-radius: 999px; border: 1px solid var(--rand); background: transparent; color: var(--zacht); }
+.weetje-knop:hover { color: var(--tekst); border-color: var(--accent); }
+[hidden] { display: none !important; }
+@media print { .weetje { display: none; } }
 
 /* Kaartenraster */
 .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
@@ -69,7 +98,7 @@ a { color: inherit; }
 .kaart:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .icoon {
   flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 14%, white); color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--menging)); color: var(--accent-tekst);
   font-weight: 700; font-size: 1.1rem;
 }
 .kaart-tekst { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
@@ -78,13 +107,13 @@ a { color: inherit; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; }
 .chips li {
   font-size: .78rem; padding: .15rem .55rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 10%, white); color: color-mix(in srgb, var(--accent) 80%, black);
+  background: color-mix(in srgb, var(--accent) 10%, var(--menging)); color: var(--chip-tekst, color-mix(in srgb, var(--accent) 80%, black));
 }
 .leeg { color: var(--zacht); font-size: .9rem; margin: 0; font-style: italic; }
 
 /* Kruimelpad */
 .kruimels { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .9rem; color: var(--zacht); margin-bottom: 1rem; }
-.kruimels a { text-decoration: none; color: var(--accent); }
+.kruimels a { text-decoration: none; color: var(--accent-tekst); }
 .kruimels a:hover { text-decoration: underline; }
 .sep { color: var(--rand); }
 
@@ -92,7 +121,7 @@ a { color: inherit; }
 .vak-titel { margin: 0 0 1rem; font-size: 1.8rem; border-left: 6px solid var(--accent); padding-left: .75rem; }
 .hint { color: var(--zacht); margin: 0 0 1rem; }
 .thema { background: var(--kaart); border: 1px solid var(--rand); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1rem; }
-.thema h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--accent); }
+.thema h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--accent-tekst); }
 .deel + .deel { margin-top: 1rem; }
 .deel h3 { margin: 0 0 .25rem; font-size: 1rem; color: var(--zacht); }
 .lijst { list-style: none; margin: 0; padding: 0; }
@@ -113,10 +142,10 @@ a { color: inherit; }
 .knop:hover { filter: brightness(1.08); }
 .melding {
   font-size: .9rem; padding: .6rem .8rem; border-radius: 10px; margin: 1rem 0 1.5rem;
-  background: color-mix(in srgb, var(--accent) 8%, white); border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--menging)); border-left: 4px solid var(--accent);
 }
 .tekst h1 { font-size: 1.7rem; }
-.tekst h2 { font-size: 1.35rem; margin-top: 2rem; color: var(--accent); }
+.tekst h2 { font-size: 1.35rem; margin-top: 2rem; color: var(--accent-tekst); }
 .tekst h3 { font-size: 1.12rem; margin-top: 1.5rem; }
 .tekst table { border-collapse: collapse; width: 100%; margin: 1rem 0; display: block; overflow-x: auto; }
 .tekst th, .tekst td { border: 1px solid var(--rand); padding: .45rem .65rem; text-align: left; }
@@ -144,6 +173,27 @@ a { color: inherit; }
 .grafieken { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 1.5rem; }
 .grafiek { margin: 0; flex: 0 1 240px; text-align: center; }
 .grafiek svg { width: 100%; height: auto; background: var(--achtergrond); border-radius: 10px; }
-.grafiek .as { font: italic 13px "Times New Roman", serif; fill: #475569; }
+.grafiek .as { font: italic 13px "Times New Roman", serif; fill: var(--as); }
 .grafiek figcaption { font-size: .9rem; color: var(--zacht); margin-top: .3rem; }
 @media print { .grafiek { break-inside: avoid; } .grafiek svg { background: none; } }
+
+/* Donkere modus (alleen op het scherm; afdrukken en PDF blijven licht) */
+@media screen {
+  html[data-thema="donker"] {
+    --achtergrond: #0f172a;
+    --kaart: #1e293b;
+    --tekst: #e2e8f0;
+    --zacht: #94a3b8;
+    --rand: #334155;
+    --menging: #1e293b;
+    --as: #94a3b8;
+    --markering: #a16207;
+    color-scheme: dark;
+  }
+  html[data-thema="donker"] body, html[data-thema="donker"] .zoekresultaten li, html[data-thema="donker"] .weetje {
+    --accent-tekst: color-mix(in srgb, var(--accent) 55%, white);
+    --chip-tekst: color-mix(in srgb, var(--accent) 45%, white);
+  }
+  html[data-thema="donker"] .kaart { box-shadow: none; }
+  html[data-thema="donker"] .kaart:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+}
