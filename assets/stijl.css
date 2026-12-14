@@ -102,7 +102,7 @@ a { color: inherit; }
   font-weight: 700; font-size: 1.1rem;
 }
 .kaart-tekst { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-.kaart-titel { font-weight: 700; font-size: 1.15rem; }
+.kaart-titel { font-weight: 700; font-size: 1.15rem; hyphens: manual; overflow-wrap: break-word; }
 .teller { color: var(--zacht); font-size: .85rem; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; }
 .chips li {
